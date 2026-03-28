@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediConnect", "MediConnect\MediConnect.csproj", "{6A6042EB-7C7D-4732-93E4-3AAB31FF30E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediConnect.Core", "MediConnect.Core\MediConnect.Core.csproj", "{9C33F653-B2B2-4BBC-A8D9-925DEBCDAFE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediConnect.Application", "MediConnect.Application\MediConnect.Application.csproj", "{BAB78187-43E7-4556-8EFC-F0019EC36894}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MediConnect.Infrastructure", "MediConnect.Infrastructure\MediConnect.Infrastructure.csproj", "{268A1471-ACCB-4B70-ACDE-2B76D5196DD8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6A6042EB-7C7D-4732-93E4-3AAB31FF30E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6A6042EB-7C7D-4732-93E4-3AAB31FF30E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6A6042EB-7C7D-4732-93E4-3AAB31FF30E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6A6042EB-7C7D-4732-93E4-3AAB31FF30E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C33F653-B2B2-4BBC-A8D9-925DEBCDAFE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C33F653-B2B2-4BBC-A8D9-925DEBCDAFE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C33F653-B2B2-4BBC-A8D9-925DEBCDAFE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C33F653-B2B2-4BBC-A8D9-925DEBCDAFE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BAB78187-43E7-4556-8EFC-F0019EC36894}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BAB78187-43E7-4556-8EFC-F0019EC36894}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BAB78187-43E7-4556-8EFC-F0019EC36894}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BAB78187-43E7-4556-8EFC-F0019EC36894}.Release|Any CPU.Build.0 = Release|Any CPU
+		{268A1471-ACCB-4B70-ACDE-2B76D5196DD8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{268A1471-ACCB-4B70-ACDE-2B76D5196DD8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{268A1471-ACCB-4B70-ACDE-2B76D5196DD8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{268A1471-ACCB-4B70-ACDE-2B76D5196DD8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {919B95B2-AED7-47DB-9682-FB353028CA1B}
+	EndGlobalSection
+EndGlobal
