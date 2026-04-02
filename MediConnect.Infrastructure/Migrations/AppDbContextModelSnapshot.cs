@@ -108,25 +108,24 @@ namespace MediConnect.Infrastructure.Migrations
                     b.Property<decimal>("ConsultationFee")
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<string>("DayOfWeek")
+                    b.Property<int>("ExperienceYears")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Qualification")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("DoctorId")
+                    b.Property<string>("Specialization")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
                         .HasColumnType("int");
-
-                    b.Property<int?>("DoctorInfoId")
-                        .HasColumnType("int");
-
-                    b.Property<TimeOnly>("EndTime")
-                        .HasColumnType("time");
-
-                    b.Property<TimeOnly>("StartTime")
-                        .HasColumnType("time");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("DoctorInfoId");
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("Doctor");
                 });
@@ -216,9 +215,6 @@ namespace MediConnect.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("DoctorId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -240,15 +236,13 @@ namespace MediConnect.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("DoctorId");
-
                     b.ToTable("Users");
                 });
 
             modelBuilder.Entity("MediConnect.Core.Entities.Appointment", b =>
                 {
                     b.HasOne("MediConnect.Core.Entities.Doctor", "Doctor")
-                        .WithMany()
+                        .WithMany("Appointments")
                         .HasForeignKey("DoctorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -285,11 +279,13 @@ namespace MediConnect.Infrastructure.Migrations
 
             modelBuilder.Entity("MediConnect.Core.Entities.Doctor", b =>
                 {
-                    b.HasOne("MediConnect.Core.Entities.Doctor", "DoctorInfo")
-                        .WithMany()
-                        .HasForeignKey("DoctorInfoId");
+                    b.HasOne("MediConnect.Core.Entities.User", "User")
+                        .WithOne("Doctor")
+                        .HasForeignKey("MediConnect.Core.Entities.Doctor", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.Navigation("DoctorInfo");
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("MediConnect.Core.Entities.MedicalRecord", b =>
@@ -322,20 +318,16 @@ namespace MediConnect.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("MediConnect.Core.Entities.User", b =>
-                {
-                    b.HasOne("MediConnect.Core.Entities.Doctor", "Doctor")
-                        .WithMany()
-                        .HasForeignKey("DoctorId");
-
-                    b.Navigation("Doctor");
-                });
-
             modelBuilder.Entity("MediConnect.Core.Entities.Appointment", b =>
                 {
                     b.Navigation("Bill");
 
                     b.Navigation("MedicalRecord");
+                });
+
+            modelBuilder.Entity("MediConnect.Core.Entities.Doctor", b =>
+                {
+                    b.Navigation("Appointments");
                 });
 
             modelBuilder.Entity("MediConnect.Core.Entities.Patient", b =>
@@ -349,6 +341,8 @@ namespace MediConnect.Infrastructure.Migrations
 
             modelBuilder.Entity("MediConnect.Core.Entities.User", b =>
                 {
+                    b.Navigation("Doctor");
+
                     b.Navigation("Patient");
                 });
 #pragma warning restore 612, 618
